@@ -290,12 +290,14 @@ def disenchant(lcu, shards):
     failed = 0
     for shard in shards:
         loot_id = shard["lootId"]
+        recipe = shard.get("disenchantRecipeName") or "CHAMPION_RENTAL_disenchant"
+        recipe_path = urllib.parse.quote(recipe, safe="")
         count = int(shard.get("count") or 0)
         for _ in range(count):
             ok = False
             for attempt in range(3):
                 status, response = lcu.call(
-                    "/lol-loot/v1/recipes/CHAMPION_RENTAL_disenchant/craft?repeat=1",
+                    "/lol-loot/v1/recipes/%s/craft?repeat=1" % recipe_path,
                     "POST", [loot_id])
                 if status == 200:
                     ok = True
